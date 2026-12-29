@@ -8,7 +8,7 @@ on:
       ref:
         description: 'Tag do Vodka, ex v0.7.6 (vazio = mais nova)'
         required: false
-        default: ''
+        default: 'vodka-continued-1.1.4-beta.2'
       force:
         description: 'Recompilar mesmo se a release ja existir'
         type: boolean
@@ -18,8 +18,8 @@ permissions:
   contents: write
 
 env:
-  UPSTREAM: skuza/vodka
-  UPSTREAM_URL: https://git.gtahub.st/skuza/vodka.git
+  UPSTREAM: s3pOms/SalamiausLeipzsch-vodka-continued-fork
+  UPSTREAM_URL: https://github.com/s3pOms/SalamiausLeipzsch-vodka-continued-fork.git
 
 jobs:
   check:
@@ -38,9 +38,9 @@ jobs:
           REF="$(echo "$IN_REF" | tr -d '[:space:]')"
           if [ -z "$REF" ]; then
             REF=$(git ls-remote --tags --refs "$UPSTREAM_URL" \
-              | sed 's#.*refs/tags/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+' | sed 's/-/~/' | sort -V | tail -n1 | sed 's/~/-/')
+              | sed 's#.*refs/tags/##' | grep -E '^(vodka-continued-|v)[0-9]+\.[0-9]+\.[0-9]+' | sed 's/-/~/' | sort -V | tail -n1 | sed 's/~/-/')
           fi
-          if ! echo "$REF" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
+          if ! echo "$REF" | grep -Eq '^(vodka-continued-|v)[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
             echo "::error::Tag invalida: '$REF'. Use algo como v0.7.6 (ou deixe vazio)."
             exit 1
           fi
