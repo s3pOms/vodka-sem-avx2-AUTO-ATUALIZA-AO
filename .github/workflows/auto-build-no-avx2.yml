@@ -18,8 +18,8 @@ permissions:
   contents: write
 
 env:
-  UPSTREAM: s3pOms/SalamiausLeipzsch-vodka-continued-fork
-  UPSTREAM_URL: https://github.com/s3pOms/SalamiausLeipzsch-vodka-continued-fork.git
+  UPSTREAM: ClemEsBot1/vodka-continued
+  UPSTREAM_URL: https://git.gtahub.st/ClemEsBot1/vodka-continued.git
 
 jobs:
   check:
