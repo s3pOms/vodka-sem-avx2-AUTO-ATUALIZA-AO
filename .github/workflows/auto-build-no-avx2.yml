@@ -121,7 +121,7 @@ jobs:
         with:
           name: vodka-no-avx2-win64-${{ env.REF }}
           path: |
-            src/dist/vodka-win64.zip
+            src/dist/vodka-continued-win64.zip
             src/dist/SHA256SUMS.txt
 
       - name: Publicar release
@@ -130,7 +130,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete "$REF" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "$REF" src/dist/vodka-win64.zip src/dist/SHA256SUMS.txt \
+          gh release create "$REF" src/dist/vodka-continued-win64.zip src/dist/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "${GITHUB_SHA}" \
             --title "Vodka $REF sem AVX2" \
             --notes "Vodka $REF (git.gtahub.st/skuza/vodka) com o patch sem AVX2, compilado automaticamente com target-cpu=ivybridge. Nao oficial. O launcher desta versao atualiza a partir deste repositorio."
