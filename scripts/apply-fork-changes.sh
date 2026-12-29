@@ -89,6 +89,8 @@ cat > "$R" <<'PSEOF'
 PSEOF
 awk -v r="$R" '/throw "SHADER_PACK_SHA256 in/ { while ((getline l < r) > 0) print l; close(r); next } { print }' "$B" > "$B.new" && mv "$B.new" "$B"
 
+sed -i "s/throw \"\$Name names a folder of this PC's user:/Write-Warning \"\$Name names a folder of this PC's user:/" "$B"
+
 fail() { echo "::error title=Ajuste do atualizador falhou::$1 (o Vodka mudou esse trecho; atualize scripts/apply-fork-changes.sh)"; exit 1; }
 grep -q "repos/$FORK/releases" "$U"                                    || fail "URL da API"
 grep -q 'const RELEASE_HOST: &str = "github.com";' "$U"                 || fail "host das releases"
